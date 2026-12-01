@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Рассчитайте выгоду подписки на регулярную отправку посылок по выбранному маршруту.">
+  <title>Мой маршрут — Почта Премиум</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="landing">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="wrap header">
+    <a class="brand" href="#main"><img src="assets/wordmark.svg" alt="Почта России" width="269" height="39"><span>Почта Премиум</span></a>
+    <nav aria-label="Разделы"><a href="#plans">Тарифы</a><a href="#business">Бизнесу</a><a href="#faq">Вопросы</a></nav>
+    <button class="secondary" type="button" data-open-demo>Кабинет<span class="cabinet-suffix"> подписки</span></button>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Посылки по вашему маршруту <em>со скидкой</em></h1>
+          <p>Узнайте, сколько сэкономите на регулярных отправлениях между двумя городами. <strong>От 79 ₽ в месяц.</strong></p>
+        </div>
+        <form class="route" id="route-form">
+          <label>Откуда<select id="origin" required></select></label>
+          <label>Куда<select id="destination" required></select></label>
+          <button type="submit">Рассчитать выгоду</button>
+          <a href="#calculator" data-business>Рассчитать для бизнеса</a>
+          <p id="route-error" class="error" role="status" hidden></p>
+        </form>
+        <figure class="route-scene">
+          <img src="assets/route-post-office.webp" alt="" fetchpriority="high" width="1536" height="1024">
+          <figcaption>
+            <span class="route-marker route-marker-origin"><span>Отправление</span><strong id="scene-origin">Санкт-Петербург</strong></span>
+            <span class="route-marker route-marker-destination"><span>Доставка</span><strong id="scene-destination">Москва</strong></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap section" id="calculator">
+      <div class="section-head"><h2>Сколько вы сэкономите?</h2><p>Сравните расходы за месяц с учётом абонплаты.</p></div>
+      <div class="calculator">
+        <form id="calc-form">
+          <p class="route-name" id="calc-route"></p>
+          <label>Тариф<select id="plan"><option value="city">Мой город · 79 ₽</option><option value="family">Два города · 119 ₽</option><option value="business">Бизнес-маршрут · 990 ₽</option></select></label>
+          <label>Вид отправления<select id="kind"><option value="parcel">Внутренняя посылка онлайн</option><option value="other">Другое отправление</option></select></label>
+          <div class="fields">
+            <label id="count-label"><span>Посылок за месяц</span><input id="count" type="number" inputmode="numeric" min="0" max="100000" required></label>
+            <label id="reverse-field" hidden>Посылок обратно<input id="reverse" type="number" inputmode="numeric" min="0" max="100000" value="1" disabled required></label>
+            <label>Цена посылки, ₽<input id="price" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" required></label>
+            <label id="threshold-field" hidden>Порог компании<input id="threshold" type="number" inputmode="numeric" min="0" max="100000" value="40" disabled required></label>
+          </div>
+          <p id="calc-hint" class="hint">Цена отправления условная. Укажите свою стоимость.</p>
+          <button type="submit">Рассчитать</button>
+        </form>
+        <div id="result" class="result" aria-live="polite"></div>
+        <template id="result-placeholder">
+          <h3 id="result-prompt">Ваш расчёт</h3>
+          <p>Укажите план отправлений и нажмите «Рассчитать».</p>
+        </template>
+      </div>
+    </section>
+    <section class="wrap section" id="plans">
+      <div class="section-head"><h2>Тарифы на месяц</h2><p>Выберите, как часто и в какую сторону вы отправляете.</p></div>
+      <div id="plan-cards" class="plans"></div>
+    </section>
+    <section class="wrap section how">
+      <h2>Как работает подписка</h2>
+      <ol>
+        <li><strong>Выберите маршрут</strong><p>Укажите, откуда и куда отправляете посылки.</p></li>
+        <li><strong>Проверьте выгоду</strong><p>Сравните расходы с подпиской и без неё.</p></li>
+        <li><strong>Оформляйте посылки онлайн</strong><p>На подходящие отправления скидка действует в пределах лимита оплаченного месяца.</p></li>
+      </ol>
+    </section>
+    <section class="wrap section" id="business">
+      <div class="business">
+        <div class="business-copy"><h2>Больше отправлений для вашего бизнеса</h2><p>За 990 ₽ в месяц закрепите одно направление. Скидка действует после согласованного порога.</p><a class="button" href="#calculator" data-business>Рассчитать для компании</a></div>
+        <img class="business-art" src="assets/business-savings.webp" alt="" loading="lazy" decoding="async" width="1120" height="747">
+        <div class="business-example"><p>Пример для магазина · 80 посылок по 500 ₽</p><div class="split"><div><strong>40</strong><span>по обычной цене</span></div><div><strong>40</strong><span>со скидкой 35 ₽</span></div></div><p><strong>410 ₽</strong> экономии после абонплаты</p></div>
+      </div>
+    </section>
+    <section class="wrap section faq" id="faq">
+      <h2>Вопросы и ответы</h2>
+      <div class="faq-list">
+      <details><summary>На какие посылки действует скидка?</summary><p>На подходящие внутренние посылки, оформленные онлайн по выбранному маршруту. Условия и лимиты зависят от тарифа.</p></details>
+      <details><summary>Можно ли отправлять в обе стороны?</summary><p>Да, на тарифе «Два города». Три скидки делятся между участниками и обоими направлениями.</p></details>
+      <details><summary>Что происходит, если лимит исчерпан?</summary><p>Остальные посылки можно отправлять по обычной цене.</p></details>
+      <details><summary>Можно ли изменить маршрут или отключить подписку?</summary><p>Маршрут можно сменить на следующий оплаченный месяц. В кабинете можно поставить следующий период на паузу или отключить продление.</p></details>
+      <details><summary>Как считается порог компании?</summary><p>Порог согласуется до подключения и действует весь оплаченный месяц. Например, при пороге 40 скидка начинается с 41-й подходящей посылки.</p></details>
+      </div>
+    </section>
+    <section class="wrap section" id="pilot">
+      <div class="pilot">
+        <div class="pilot-copy"><h2 id="signup-title">Попробуйте подписку на своём маршруте</h2><p id="signup-copy">Сохраните выбранный маршрут и тариф. Предзапись бесплатна.</p></div>
+        <form id="signup-form">
+          <p class="route-name" id="signup-offer"></p>
+          <label class="check"><input id="consent" type="checkbox" required> Согласен на обратную связь по выбранному маршруту</label>
+          <p class="hint">Запись сохраняется на этом устройстве. Для связи и оплаты данные не запрашиваются.</p>
+          <button type="submit" id="signup-button">Сохранить заявку</button>
+          <p id="signup-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer"><a class="brand" href="#main"><img src="assets/wordmark.svg" alt="Почта России" width="269" height="39"><span>Почта Премиум</span></a><nav aria-label="Разделы в подвале"><a href="#plans">Тарифы</a><a href="#business">Бизнесу</a><a href="#faq">Вопросы и ответы</a></nav></div></footer>
+  <dialog id="demo-dialog" aria-labelledby="demo-title"><div class="dialog-top"><h2 id="demo-title">Кабинет подписки</h2><form method="dialog"><button class="secondary" aria-label="Закрыть кабинет">Закрыть</button></form></div><div id="account"></div></dialog>
+</body>
+</html>
